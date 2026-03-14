@@ -1,0 +1,4 @@
+out/
+server.out.log
+server.err.log
+*.class

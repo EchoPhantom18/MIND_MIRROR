@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Mirror</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-noise"></div>
+    <div class="page-glow page-glow-one"></div>
+    <div class="page-glow page-glow-two"></div>
+
+    <main class="app-root">
+        <section id="auth-screen" class="auth-screen">
+            <div class="auth-showcase reveal-up">
+                <div class="auth-brand-line auth-brand-line-compact">
+                    <div class="brand-mark">MM</div>
+                    <div>
+                        <p class="micro-label">Mind Mirror</p>
+                        <h1>Reflect. Track. Understand.</h1>
+                        <p class="auth-showcase-copy">A calm journaling space that helps you notice emotional patterns and weekly shifts more clearly.</p>
+                        <p class="auth-showcase-note">Write for a few minutes, let Mind Mirror organize the emotional throughline, and return to your week with more clarity.</p>
+                    </div>
+                </div>
+
+                <div class="showcase-mini-row" aria-label="Product highlights">
+                    <article class="showcase-mini-card">
+                        <strong>Daily journal</strong>
+                        <span>Capture the day in a few honest lines</span>
+                    </article>
+                    <article class="showcase-mini-card">
+                        <strong>Weekly view</strong>
+                        <span>See gentle patterns across the week</span>
+                    </article>
+                    <article class="showcase-mini-card">
+                        <strong>AI prompts</strong>
+                        <span>Get calm prompts when reflection feels heavy</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="auth-card reveal-up delay-1">
+                <div class="auth-card-top">
+                    <div class="brand-mark auth-mark">MM</div>
+                    <div>
+                        <p class="micro-label">Secure Access</p>
+                        <h2 id="auth-heading">Welcome back</h2>
+                        <p id="auth-copy" class="auth-copy">Sign in to continue to your private journal, prompts, and weekly reflection.</p>
+                    </div>
+                </div>
+
+                <div class="auth-toggle" role="tablist" aria-label="Authentication modes">
+                    <button type="button" class="toggle-chip active" data-auth-mode="login">Sign In</button>
+                    <button type="button" class="toggle-chip" data-auth-mode="register">Create Account</button>
+                </div>
+
+                <form id="auth-form" class="stack-gap auth-form">
+                    <label class="field field-register hidden" for="auth-name">
+                        <span>Name</span>
+                        <input id="auth-name" name="name" type="text" placeholder="Your name" autocomplete="name">
+                    </label>
+
+                    <label class="field" for="auth-email">
+                        <span>Email</span>
+                        <input id="auth-email" name="email" type="email" placeholder="name@mindmirror.ai" autocomplete="email" required>
+                    </label>
+
+                    <label class="field" for="auth-password">
+                        <span>Password</span>
+                        <input id="auth-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </label>
+
+                    <button class="primary-button" type="submit" id="auth-submit">Continue</button>
+                </form>
+
+                <div class="auth-footer">
+                    <div class="divider"><span>or</span></div>
+                    <button type="button" id="demo-login" class="ghost-button">Use Demo Account</button>
+                </div>
+
+                <p id="auth-message" class="message" aria-live="polite"></p>
+
+                <div class="auth-meta hidden">
+                    <span id="model-pill" class="soft-pill">Checking models</span>
+                    <span id="demo-pill" class="soft-pill soft-pill-muted">Demo ready</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard-screen" class="workspace hidden">
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <div class="brand-mark sidebar-mark">MM</div>
+                    <div>
+                        <strong>Mind Mirror</strong>
+                        <span>AI reflection workspace</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Primary">
+                    <button type="button" class="nav-item active" data-view="dashboard">
+                        <span class="nav-icon">&#9638;</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button type="button" class="nav-item" data-view="journal">
+                        <span class="nav-icon">&#9997;</span>
+                        <span>Journal</span>
+                    </button>
+                    <button type="button" class="nav-item" data-view="insights">
+                        <span class="nav-icon">&#9676;</span>
+                        <span>Insights</span>
+                    </button>
+                    <button type="button" class="nav-item" data-view="timeline">
+                        <span class="nav-icon">&#8623;</span>
+                        <span>Timeline</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-upgrade">
+                    <p class="micro-label">Mind Mirror Plus</p>
+                    <h3>Unlock deeper pattern recognition</h3>
+                    <p>Track emotional shifts, sleep signals, and journal recovery across the week in one polished story.</p>
+                </div>
+
+                <div class="sidebar-profile">
+                    <div class="profile-avatar" id="sidebar-avatar">MM</div>
+                    <div>
+                        <strong id="sidebar-user-name">Guest User</strong>
+                        <span>Premium Member</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="workspace-shell">
+                <header class="topbar">
+                    <label class="search-shell" for="global-search">
+                        <span class="search-icon">&#9675;</span>
+                        <input id="global-search" type="search" placeholder="Search insights or entries..." autocomplete="off">
+                    </label>
+
+                    <div class="topbar-actions">
+                        <span id="model-chip" class="soft-pill"></span>
+                        <span id="user-chip" class="soft-pill soft-pill-muted"></span>
+                        <button type="button" id="top-new-entry" class="primary-button compact topbar-primary">+ New Entry</button>
+                        <button type="button" id="logout-button" class="ghost-button compact topbar-ghost">Logout</button>
+                    </div>
+                </header>
+
+                <main class="workspace-content">
+                    <section id="view-dashboard" class="view-screen is-active">
+                        <div class="dashboard-hero">
+                            <div>
+                                <p class="micro-label">Daily overview</p>
+                                <h1 id="dashboard-greeting">Welcome back</h1>
+                                <p id="dashboard-subtitle" class="section-copy"></p>
+                            </div>
+                            <span id="sync-pill" class="live-pill">Live sync active</span>
+                        </div>
+
+                        <div class="dashboard-banner">
+                            <div>
+                                <p class="micro-label">Daily prompt</p>
+                                <h2 id="dashboard-banner-title">Reflect on your day</h2>
+                                <p id="dashboard-banner-copy" class="section-copy"></p>
+                            </div>
+                            <button type="button" class="banner-action" data-open-journal="true">Quick Journaling Entry</button>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="dashboard-main-column">
+                                <div class="section-head">
+                                    <h2>Weekly Summary</h2>
+                                    <button type="button" class="text-link" data-view-link="insights">View Analytics</button>
+                                </div>
+                                <div id="dashboard-stat-grid" class="stat-card-grid"></div>
+
+                                <section class="panel chart-panel">
+                                    <div class="section-head compact-head">
+                                        <div>
+                                            <h3>Latest Mood Waveform</h3>
+                                            <p class="section-copy">Based on journal analysis and your recent emotional rhythm.</p>
+                                        </div>
+                                        <span class="soft-pill realtime-pill">Real-time</span>
+                                    </div>
+                                    <div id="dashboard-waveform" class="chart-stage"></div>
+                                </section>
+                            </div>
+
+                            <div class="dashboard-side-column">
+                                <div class="section-head compact-head">
+                                    <h2>AI Insights</h2>
+                                </div>
+                                <div id="dashboard-ai-cards" class="insight-stack"></div>
+                                <article id="dashboard-latest-entry" class="latest-entry-card"></article>
+                            </div>
+                        </div>
+
+                        <section class="panel weekly-panel">
+                            <div class="section-head weekly-panel-head">
+                                <div>
+                                    <p class="micro-label">Weekly reflection</p>
+                                    <h2>Journal-driven tracker</h2>
+                                </div>
+                                <span id="weekly-progress-pill" class="soft-pill">0/7 journal days</span>
+                            </div>
+                            <p id="weekly-summary" class="section-copy"></p>
+                            <div id="weekly-summary-pills" class="chip-row"></div>
+                            <div class="weekly-layout">
+                                <div id="weekly-mood-grid" class="weekly-story-grid"></div>
+                                <div class="weekly-side">
+                                    <div class="panel mini-panel">
+                                        <p id="weekly-mood-message" class="view-message" aria-live="polite"></p>
+                                    </div>
+                                    <div class="panel mini-panel">
+                                        <div class="section-head compact-head">
+                                            <div>
+                                                <h3>Weekly reflection graph</h3>
+                                                <p class="section-copy">How the week is trending so far.</p>
+                                            </div>
+                                        </div>
+                                        <div id="weekly-mood-graph" class="mini-graph"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section id="view-journal" class="view-screen">
+                        <div class="journal-shell panel">
+                            <div class="journal-shell-top">
+                                <div class="journal-shell-brand">
+                                    <div class="brand-mark sidebar-mark">MM</div>
+                                    <strong>Mind Mirror</strong>
+                                </div>
+                                <button type="button" id="journal-back" class="icon-button">Close</button>
+                            </div>
+
+                            <div class="journal-intro">
+                                <h1>New Entry</h1>
+                                <p class="section-copy">Record your thoughts and let Mind Mirror trace the emotional pattern behind them.</p>
+                            </div>
+
+                            <form id="journal-form" class="stack-gap journal-form">
+                                <label class="field" for="journal-title">
+                                    <span>Entry Title</span>
+                                    <input id="journal-title" name="title" type="text" placeholder="e.g. A productive morning">
+                                </label>
+
+                                <label class="field" for="journal-content">
+                                    <div class="field-toolbar">
+                                        <span>Journal Entry</span>
+                                        <button type="button" id="speech-toggle" class="ghost-button compact speech-toggle">Start voice input</button>
+                                    </div>
+                                    <textarea id="journal-content" name="content" rows="8" placeholder="What's on your mind today?" required></textarea>
+                                    <p id="speech-status" class="message speech-message">Voice input is checking browser support.</p>
+                                </label>
+
+                                <div class="field-group mood-field-group">
+                                    <div class="mood-field-head">
+                                        <span class="field-label">Mood Insight</span>
+                                        <button type="button" id="mood-manual-toggle" class="ghost-button compact mood-manual-toggle hidden">Adjust manually</button>
+                                    </div>
+                                    <div id="mood-detection-panel" class="mood-detection-panel" data-state="idle" data-mood="">
+                                        <div class="mood-detection-copy">
+                                            <span id="mood-detected-pill" class="mood-detected-pill hidden"></span>
+                                            <p id="mood-auto-status" class="message mood-auto-status" aria-live="polite">Write a little and Mind Mirror will detect the mood for you.</p>
+                                        </div>
+                                        <button type="button" id="mood-use-suggestion" class="ghost-button compact mood-use-suggestion hidden">Use detected mood</button>
+                                    </div>
+                                    <div id="mood-manual-panel" class="journal-mood-grid mood-manual-panel hidden">
+                                        <button type="button" class="mood-chip" data-mood="energized"><span class="mood-chip-dot"></span><span>Great</span></button>
+                                        <button type="button" class="mood-chip" data-mood="good"><span class="mood-chip-dot"></span><span>Good</span></button>
+                                        <button type="button" class="mood-chip" data-mood="steady"><span class="mood-chip-dot"></span><span>Okay</span></button>
+                                        <button type="button" class="mood-chip" data-mood="low"><span class="mood-chip-dot"></span><span>Bad</span></button>
+                                        <button type="button" class="mood-chip" data-mood="overwhelmed"><span class="mood-chip-dot"></span><span>Terrible</span></button>
+                                    </div>
+                                </div>
+
+                                <div class="field-row">
+                                    <label class="field" for="sleep-hours">
+                                        <span>Sleep Hours</span>
+                                        <input id="sleep-hours" name="sleepHours" type="number" min="0" max="14" step="0.5" value="8">
+                                    </label>
+                                    <label class="field" for="activity-minutes">
+                                        <span>Activity Minutes</span>
+                                        <input id="activity-minutes" name="activityMinutes" type="number" min="0" max="10000" step="5" value="30">
+                                    </label>
+                                </div>
+
+                                <div class="journal-submit-row">
+                                    <button type="submit" class="primary-button journal-submit-button">Analyze Journal</button>
+                                </div>
+                            </form>
+                            <p id="journal-message" class="message" aria-live="polite"></p>
+                        </div>
+                    </section>
+
+                    <section id="view-insights" class="view-screen">
+                        <header class="panel insights-page-header">
+                            <div>
+                                <p class="micro-label">Mind Mirror</p>
+                                <h1>Personalised Emotional Profile</h1>
+                            </div>
+                            <div id="insights-header-pills" class="header-chip-row"></div>
+                        </header>
+
+                        <div class="insights-grid">
+                            <section class="panel emotion-panel">
+                                <div class="section-head compact-head">
+                                    <div>
+                                        <p class="micro-label">Emotion engine</p>
+                                        <h2>Emotion profile</h2>
+                                    </div>
+                                </div>
+                                <div id="emotion-profile" class="emotion-profile"></div>
+                            </section>
+
+                            <section id="insight-section" class="panel prompts-panel">
+                                <div class="section-head compact-head">
+                                    <div>
+                                        <p class="micro-label">Reflective output</p>
+                                        <h2>Prompts and nudges</h2>
+                                    </div>
+                                </div>
+                                <div class="prompt-stack">
+                                    <div class="prompt-card">
+                                        <span class="micro-label">Reflective prompt</span>
+                                        <p id="reflective-prompt"></p>
+                                    </div>
+                                    <div class="prompt-card">
+                                        <span class="micro-label">Self-awareness nudge</span>
+                                        <p id="awareness-nudge"></p>
+                                    </div>
+                                    <div class="prompt-card">
+                                        <span class="micro-label">Sentiment mix</span>
+                                        <div id="sentiment-mix" class="sentiment-mix"></div>
+                                    </div>
+                                    <div class="prompt-card">
+                                        <span class="micro-label">Pattern recognition</span>
+                                        <ul id="pattern-list" class="pattern-list"></ul>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section class="panel insights-wave-panel">
+                            <div class="section-head compact-head">
+                                <div>
+                                    <p class="micro-label">Output</p>
+                                    <h2>Dynamic mood waveform</h2>
+                                </div>
+                            </div>
+                            <div id="insights-waveform" class="chart-stage chart-stage-large"></div>
+                        </section>
+                    </section>
+
+                    <section id="view-timeline" class="view-screen">
+                        <div class="timeline-layout">
+                            <section class="panel timeline-main">
+                                <div class="timeline-header">
+                                    <div>
+                                        <p class="micro-label">Mind Mirror</p>
+                                        <h1>Journal Timeline</h1>
+                                        <p class="section-copy">Your psychological journey documented over time.</p>
+                                    </div>
+                                </div>
+
+                                <div id="timeline-filters" class="timeline-filter-row"></div>
+                                <div id="timeline-list" class="timeline-track"></div>
+                                <button type="button" id="timeline-load-more" class="ghost-button compact timeline-more">Load Older Entries</button>
+                            </section>
+
+                            <aside class="timeline-side">
+                                <div id="timeline-highlight-card" class="panel highlight-panel"></div>
+
+                                <div class="panel tags-panel">
+                                    <div class="section-head compact-head">
+                                        <div>
+                                            <p class="micro-label">Recent tags</p>
+                                            <h3>Theme cloud</h3>
+                                        </div>
+                                    </div>
+                                    <div id="timeline-tag-list" class="tag-cloud"></div>
+                                </div>
+
+                                <div class="panel mood-map-panel">
+                                    <div class="section-head compact-head">
+                                        <div>
+                                            <p class="micro-label">Mood map</p>
+                                            <h3>Activity correlation</h3>
+                                        </div>
+                                    </div>
+                                    <div id="timeline-mini-wave" class="mini-wave"></div>
+                                </div>
+                            </aside>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>

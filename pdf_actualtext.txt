@@ -1,0 +1,312 @@
+teamvortex.gla@gmail.com
+CONTACT US AT:
+-
+7983717797
+, 
+9568851958
+, 
+7784011666
+, 
+7355996645
+MIND MIRROR
+THE SILENT
+SPIRAL
+Recognising Patterns Before They Become Problems
+TEAM
+TEAM LEAD
+Smriti Saxena
+PITCH LEAD
+Devanshi Goyal
+UI/UX LEAD
+Tanmay Varma
+RESEARCH/DOMAIN LEAD
+Nikhil Kumar Singh
+AI
+-
+PROBLEM STATEMENT
+The Silent Spiral: Personal Mental
+-
+State Awareness
+The Silent Spiral
+Mental health challenges emerge 
+gradually through subtle, unnoticed 
+behavioral and emotional changes. These 
+shifts go unrecognized until they become 
+significant burdens.
+1 in 4
+people affected
+Background
+Many individuals struggle to identify 
+these changes early due to limited 
+emotional vocabulary, lack of self
+-
+monitoring tools, or social stigma around 
+mental health discussions.
+76%
+never seek help
+Significance & Impact
+By the time issues are recognized, 
+problems feel overwhelming and 
+exhausting. Proactive self
+-
+awareness and 
+early detection can prevent mental 
+exhaustion before it escalates.
+40%
+faster recovery
+ANALYSIS
+01
+Key Challenge
+Critical lack of safe, non
+-
+judgmental reflection tools for individuals to monitor their own mental states. Existing 
+solutions are either clinical, expensive, or require professional involvement 
+leaving a massive gap for everyday 
+self
+-
+awareness.
+02
+Pain Point
+Daily behavioral shifts are statistically difficult to monitor manually. Humans are poor at detecting gradual change in 
+themselves. Without automated, longitudinal tracking, small warning signs compound silently over weeks and 
+months.
+03
+Research Insight
+Early detection through technology provides a private, stigma
+-
+free space for users to process emotions. Studies 
+show NLP
+-
+based journaling tools increase self
+-
+awareness by up to 
+60
+% and reduce anxiety symptoms when used 
+consistently.
+PROPOSED SOLUTION
+Mind Mirror Architecture
+1. Input
+Data Collection
+Journal Entries
+Safe, non
+-
+clinical space for unstructured 
+text logs and manual mood selections
+Physiological Context
+Integrates sleep and activity data for a 
+holistic, multi
+-
+dimensional view
+2
+. Intelligence
+AI & NLP Pipeline
+Sentiment Analysis
+Detects underlying sentiments and tracks 
+low
+-
+mood streaks over time
+Emotion Detection
+Identifies joy, sadness, anger and more via 
+advanced NLP emotion models
+Pattern Recognition
+Longitudinal analysis uncovers hidden 
+behavioral correlations over time
+3. Output
+Actionable Insights
+Mood Waveforms
+Dynamic, easy
+-
+to
+-
+read visualizations of complex 
+emotional data
+Reflective Prompts
+Personalized prompts and weekly emotional 
+summaries for self
+-
+reflection
+Self
+-
+Awareness Nudges
+Actionable nudges to prevent mental 
+exhaustion before it escalates
+KEY DIFFERENTIATOR:  
+We don
+t restrict 
+we 
+guide self
+-
+awareness
+Private  
+Non
+-
+clinical  
+Proactive  
+Evidence
+-
+based
+AI INTELLIGENCE ENGINE
+How Mind Mirror Thinks
+A multi
+-
+layer ML pipeline transforming raw journal entries into structured emotional intelligence
+INPUT & NLP PROCESSING
+ANALYTICS & OUTPUT
+1
+Data Input Layer
+Journal entry  |  Mood selection  |  Sleep & activity data
+2
+Sentiment Analysis
+cardiffnlp/twitter
+-
+roberta
+-
+base
+-
+sentiment
+Detects Positive / Neutral / Negative  |  Tracks low
+-
+mood streaks
+3
+Emotion Detection
+j
+-
+hartmann/emotion
+-
+english
+-
+distilroberta
+-
+base
+Identifies: joy, fear, sadness, anger, disgust, surprise
+4
+Pattern Recognition
+Longitudinal tracking  |  Repeated emotional clusters
+Identifies behavioral correlations over time
+5
+Insight Generation
+Reflective prompts  |  Mood waveform updates
+Weekly emotional summary & actionable insights
+OUTPUT: 
+Personalized Emotional Profile
+Dynamic Mood Waveform
+Actionable Self
+-
+Awareness Nudges
+ROADMAP & METHODOLOGY
+Iterative Agile Approach
+01
+Phase 1
+FOUNDATION
+Planning
+UI/UX Design & Prototyping
+Secure Database Framework
+Architecture Definition
+Research & Requirements
+02
+Phase 2
+INTELLIGENCE
+Development
+NLP Sentiment Analysis Engine
+Mood Waveform Algorithm
+Flutter App Development
+Firebase Integration
+03
+Phase 3
+VALIDATION
+Testing
+End
+-
+to
+-
+End System Testing
+Security & Privacy Audits
+User Acceptance Testing
+Performance Optimisation
+Emotion Taxonomy Definition
+On
+-
+Device ML Optimisation
+Beta Rollout & Feedback Loop
+Competitive Edge
+Innovation & Differentiation
+Existing Solutions
+Therapy Apps
+Clinical & intervention
+-
+focused; not built for everyday use
+Traditional Journals
+Free writing with no intelligence or pattern recognition
+Mood Trackers
+Manual mood selection only 
+no emotional depth or context
+Why They Fall Short
+Reactive, not proactive
+No longitudinal pattern tracking
+No emotional clustering or pattern recognition
+No structured reflection or actionable insights
+Mind Mirror
+AI Emotion Detection  
+NLP identifies 6+ emotional states automatically
+Longitudinal Pattern Intelligence  
+Tracks emotional patterns over weeks 
+and months
+Personalized Emotional Baseline  
+Adapts to each user
+s unique emotional 
+profile
+Non
+-
+Clinical by Design  
+Accessible, stigma
+-
+free, everyday emotional tool
+Privacy
+-
+First Architecture  
+On
+-
+device processing; data never leaves your 
+device
+Competitive Edge
+We convert reflection into structured emotional insight.
+emotional intelligence.
+CONCLUSION & FUTURE SCOPE
+PROJECT SUMMARY
+Mind Mirror serves as a non
+-
+clinical digital mirror 
+reflecting emotional patterns back to users in a private, 
+accessible, and stigma
+-
+free environment.
+IMMEDIATE GOALS
+Reduce mental health documentation burden
+Provide structured emotional insights
+Make reflection accessible to everyone
+FUTURE VISION
+Wearable Integration
+IoT & Smartwatch connectivity for real
+-
+time 
+physiological data to enrich mood tracking 
+with heart rate, sleep, and activity patterns.
+Community Support
+Anonymous shared
+-
+presence goals and peer 
+support features enabling collective resilience 
+without compromising user privacy.
+Final Vision
+Transform technology into a trusted partner 
+for mental resilience 
+making proactive 
+mental wellness as routine as physical health.
+teamvortex.gla@gmail.com
+MIND MIRROR
+Thank You
+For Your Attention
+We believe technology can be the first step toward mental resilience.
+CONNECT WITH US
+Mind Mirror 
+Reflect. Recognise. Recover.
