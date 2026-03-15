@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mind-mirror
+    runtime: docker
+    branch: main
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: HUGGING_FACE_TOKEN
+        sync: false
+    disk:
+      name: mind-mirror-data
+      mountPath: /app/data
+      sizeGB: 5
